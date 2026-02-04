@@ -42,3 +42,30 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll("section[id], h2[id]");
+  const navLinks = document.querySelectorAll(".nav a");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove("active"));
+
+          const activeLink = document.querySelector(
+            `.nav a[href="#${entry.target.id}"]`
+          );
+
+          if (activeLink) {
+            activeLink.classList.add("active");
+          }
+        }
+      });
+    },
+    {
+      rootMargin: "-40% 0px -40% 0px"
+    }
+  );
+
+  targets.forEach(target => observer.observe(target));
+});
